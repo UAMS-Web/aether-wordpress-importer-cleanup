@@ -10,22 +10,62 @@
 # `phpcs` and `phpversion` are the tool and the PHP function the same ci-reusable.yml names (the phpcs job and
 # its inputs, the coverage steps), and `strtolower` is the PHP function inside the Pest mutator name
 # `UnwrapStrtolower` that the pcov-setup skill quotes (UAMS-Web/uams-claude-skills#839).
+# This repository's own words, all names or domain terms that cannot be reworded (american-english-prose):
+# `aligncenter`, `alignleft` and `alignright` are WordPress image alignment classes; `allowscriptaccess`,
+# `imagedata` and `shapetype` are HTML parameter and Word VML tag names the rules match; `givenname`,
+# `middlename`, `personname` and `postalcode` are Office smart-tag attribute names; `wpautop` is the WordPress
+# function; `noerror` is the `LIBXML_NOERROR` constant; `pcre` is the regex engine's name; `dedup` is part of
+# the `--dedup-redirects` flag of a sibling tool; `relock` is part of the `patches-relock` Composer script;
+# `cweagans`, `pestphp` and `shivammathur` are Packagist and GitHub vendor names; `lexbor` is the DOM library
+# behind PHP 8.4's HTML parser; `mbstring` is the PHP extension; `tbodies` is the plural of the `tbody` element
+# the table rule counts; `uamshealth` and `uamswp` are domain and organization names. `cutline` is the
+# newsroom term for a photo caption and `captionize` is the repository's own verb for the rule that builds one.
+# `killable` is the mutation-testing term the validation notes in the tests use.
+aligncenter
+alignleft
+alignright
+allowscriptaccess
 ampcode
+captionizable
+captionize
+captionizer
+captionizing
 cntrl
+cutline
+cweagans
+dedup
 frontmatter
+givenname
+imagedata
+killable
 Larastan
 laravel
+lexbor
 Livewire
+mbstring
+middlename
 multisite
+noerror
 Packagist
 PCOV
+pcre
+personname
+pestphp
 phpcs
 phpstan
 phpunit
 phpversion
+postalcode
+relock
+shapetype
+shivammathur
 sprintf
 Statamic
 strtolower
+tbodies
 UAMS
+uamshealth
+uamswp
 wcag
 worktrees
+wpautop

@@ -1,0 +1,11 @@
+{
+    "name": "aether-wordpress-importer-cleanup",
+    "private": true,
+    "description": "Node tooling for development only: it runs the shared spell check and ships nothing.",
+    "scripts": {
+        "spell": "node scripts/spell.mjs"
+    },
+    "devDependencies": {
+        "cspell": "^10.6.0"
+    }
+}

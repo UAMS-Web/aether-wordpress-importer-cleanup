@@ -88,6 +88,19 @@
       "requires": [
         ".claude/skills/pest-testing/scripts/changed-tests-against-base.mjs"
       ]
+    },
+    {
+      "name": "spell",
+      "run": "npm run spell",
+      "paths": [
+        "**/*.{md,php,js,mjs,ts,vue,yml,yaml}",
+        "cspell.json",
+        "project-words.txt",
+        "package-lock.json"
+      ],
+      "requires": [
+        "node_modules/cspell"
+      ]
     }
   ]
 }

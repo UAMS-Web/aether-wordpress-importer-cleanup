@@ -14,7 +14,51 @@
         }
     ],
     "dictionaries": ["project-words"],
-    "overrides": [],
+    "overrides": [
+        // Fixture data: slugs, titles and place names the tests and the wiki examples quote verbatim from the
+        // export or the disposition file under test. Rewording one would change the input the test pins.
+        {
+            "filename": [
+                "tests/Disposition/**",
+                "tests/CliTest.php",
+                "docs/wiki/Disposition-file.md",
+                "docs/wiki/Troubleshooting.md"
+            ],
+            "words": [
+                "astory", "daystory", "draftstory", "examplestory", "excludedstory", "exactboundary",
+                "formerstudentdeliversinauguralyasargillectureatuams", "julepcupjaunt", "keptstory", "midsouth",
+                "multiplemyeloma", "nonobject", "nonstrings", "oldstory", "patientreceivesstentsandbypassauamsfirst",
+                "storya", "turnage", "turnagenamedchairman", "uamsdepartmentoforthopaedicsreachesouttohomeless",
+                "undelimited", "unredirected", "unsuffixed", "yasargil", "yearstory", "zstory"
+            ]
+        },
+        // Place names in the dateline rule's input and wiki table, quoted as they appear in the source articles.
+        {
+            "filename": [
+                "src/Rules/NormalizeCityDateline.php",
+                "tests/Rules/NormalizeCityDatelineTest.php",
+                "docs/wiki/Cleanup-rules.md"
+            ],
+            "words": ["batesville", "buren", "gravette", "smalltown"]
+        },
+        {
+            "filename": ["src/Rules/TrimLineEdges.php"],
+            "words": ["barone"]
+        },
+        // Filler text and one-off sample strings inside a single file's input.
+        {
+            "filename": ["src/Rules/LiftCaptionsOutOfParagraph.php"],
+            "words": ["amet"]
+        },
+        {
+            "filename": ["tests/Rules/UnwrapSmartTagsTest.php"],
+            "words": ["axxb"]
+        },
+        {
+            "filename": ["tests/Rules/CaptionizeImageCutlineTest.php"],
+            "words": ["onetwo"]
+        }
+    ],
     // scripts/spell.mjs reads files with --dot so .github/ and .githooks/ are checked, which also makes
     // every other dot-path reachable. Each exclusion below is deliberate.
     // .claude/, .agents/ and .cursor/ hold the files the sync writes: their spelling is checked at

@@ -6,3 +6,8 @@
 
 *.{png,gif,jpg,jpeg,webp,ico,pdf,zip} -text
 docs/DECISIONS.md merge=union
+
+# Development-only Node tooling (the spell check) stays out of the Composer package archive.
+/package.json export-ignore
+/package-lock.json export-ignore
+/scripts export-ignore

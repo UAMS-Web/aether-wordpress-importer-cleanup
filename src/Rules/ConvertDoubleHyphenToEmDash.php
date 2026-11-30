@@ -17,7 +17,7 @@ use UAMSWeb\Aether\WordPressImporter\Cleanup\XpathNodes;
  *
  * The legacy editor lacked a smart-punctuation pass, so writers typed
  * double-hyphens as a stand-in for an em dash. Only the spaced form is
- * converted — unspaced `foo--bar` patterns (e.g. command-line flags or
+ * converted — `foo--bar` patterns without surrounding spaces (e.g. command-line flags or
  * compound terms) are left alone.
  */
 final class ConvertDoubleHyphenToEmDash implements Rule

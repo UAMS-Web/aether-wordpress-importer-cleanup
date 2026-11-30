@@ -95,7 +95,7 @@ test('normalize city dateline rewrites matching markup', function (string $html,
     'in h5' => ['<h5>PINE BLUFF - The foo.</h5>', "<h5>PINE BLUFF, Ark. \u{2014} The foo.</h5>"],
     'in h6' => ['<h6>PINE BLUFF - The foo.</h6>', "<h6>PINE BLUFF, Ark. \u{2014} The foo.</h6>"],
     'paragraph then text' => ['<p>LITTLE ROCK - one</p>PINE BLUFF - two', "<p>LITTLE ROCK, Ark. \u{2014} one</p>PINE BLUFF - two"],
-    'regex metacharacter text' => ['LITTLE ROCK - (a+b)* $1 \\1', "LITTLE ROCK, Ark. \u{2014} (a+b)* \$1 \\1"],
+    'regex special characters text' => ['LITTLE ROCK - (a+b)* $1 \\1', "LITTLE ROCK, Ark. \u{2014} (a+b)* \$1 \\1"],
 ]);
 
 test('normalize city dateline leaves other markup alone', function (string $html) {
