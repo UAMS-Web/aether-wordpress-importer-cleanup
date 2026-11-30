@@ -12,7 +12,7 @@ use UAMSWeb\Aether\WordPressImporter\Cleanup\NodeText;
 use UAMSWeb\Aether\WordPressImporter\Cleanup\Rule;
 
 /**
- * Canonicalize `<a>` tags whose visible text is one of the UAMS hostnames.
+ * Canonicalize `<a>` tags whose visible text is one of the UAMS host names.
  *
  * The legacy site is full of bare-hostname links that disagree with
  * themselves — the visible text says `uams.edu` but the `href` points

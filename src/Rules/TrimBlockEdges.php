@@ -63,7 +63,7 @@ final class TrimBlockEdges implements Rule
     private function trim(Element $block): void
     {
         while (($first = $block->firstChild) instanceof Node) {
-            if ($this->isStrippable($first)) {
+            if ($this->canTrim($first)) {
                 $block->removeChild($first);
 
                 continue;
@@ -73,7 +73,7 @@ final class TrimBlockEdges implements Rule
         }
 
         while (($last = $block->lastChild) instanceof Node) {
-            if ($this->isStrippable($last)) {
+            if ($this->canTrim($last)) {
                 $block->removeChild($last);
 
                 continue;
@@ -93,7 +93,7 @@ final class TrimBlockEdges implements Rule
         }
     }
 
-    private function isStrippable(Node $node): bool
+    private function canTrim(Node $node): bool
     {
         if ($node instanceof Text && mb_trim(NodeText::content($node)) === '') {
             return true;

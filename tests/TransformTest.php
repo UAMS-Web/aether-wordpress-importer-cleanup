@@ -46,7 +46,7 @@ test('apply exposes the explicitly closed envelope to rules for an unclosed scri
     );
 });
 
-test('apply preserves compact XML and existing interelement whitespace', function (): void {
+test('apply preserves compact XML and existing inter-element whitespace', function (): void {
     // Keep both compact and deliberately spaced structures in the same export.
     $wxr = '<rss><channel><untouched><a/><b/></untouched>  <item><title>Headline</title></item></channel></rss>';
 

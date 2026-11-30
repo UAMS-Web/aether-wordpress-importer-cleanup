@@ -15,7 +15,7 @@ use UAMSWeb\Aether\WordPressImporter\Cleanup\Rule;
  * Strips a leading "publication date" prefix from the post body.
  *
  * Legacy press releases on news.uams.edu open with a date stamp like
- * `Nov. 12, 2002` (sometimes uppercased, sometimes followed by a separator
+ * `Nov. 12, 2002` (sometimes in capitals, sometimes followed by a separator
  * like ` | ` or ` — ` and a city tag). The date can appear either as a
  * bare text node at the start of `<body>` or as leading text inside the
  * first `<p>`. This rule handles both arrangements.

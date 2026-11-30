@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 use UAMSWeb\Aether\WordPressImporter\Cleanup\Transform;
 
-test('the package namespace autoloads from src', function () {
+test('the package namespace loads from src', function () {
     expect(class_exists(Transform::class))->toBeTrue();
 
     $file = (new ReflectionClass(Transform::class))->getFileName();
