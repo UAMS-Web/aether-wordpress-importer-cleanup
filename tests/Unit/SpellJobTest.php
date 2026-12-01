@@ -81,6 +81,9 @@ test('package.json runs scripts/spell.mjs and depends on cspell, and the lock ag
 });
 
 test('scripts/spell.mjs refuses a run it cannot trust', function () {
+    // Starting Node outlasts the per-test limit set in tests/Pest.php on a slow Windows runner.
+    set_time_limit(60);
+
     $script = <<<'JS'
         import { filesChecked, coverageRefusal, MINIMUM_FILES } from './scripts/spell.mjs'
         const out = {
