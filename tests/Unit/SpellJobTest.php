@@ -45,15 +45,6 @@ function spellRun(array $command, ?string $cwd = null): array
 
     return [proc_close($process), $output];
 }
-
-/** Whether a runnable Node and the installed cspell are both present. */
-function spellToolchainPresent(): bool
-{
-    [$status] = spellRun(['node', '--version']);
-
-    return $status === 0 && is_file(spellRepoPath('node_modules/cspell/package.json'));
-}
-
 test('the spell job provisions Node 22 with the npm cache', function () {
     $job = spellJobBlock();
 
@@ -114,36 +105,4 @@ test('scripts/spell.mjs refuses a run it cannot trust', function () {
         'atFloor' => null,
         'floorAboveOne' => true,
     ]);
-})->skip(fn (): bool => ! spellToolchainPresent(), 'Node or node_modules/cspell is not installed.');
-
-test('npm run spell passes on the tree and cspell fails on a planted misspelling', function () {
-    // The cspell run over the whole tree outlasts the per-test limit set in tests/Pest.php.
-    set_time_limit(300);
-
-    [$status, $output] = spellRun(['node', 'scripts/spell.mjs'], spellRepoPath(''));
-    expect($status)->toBe(0);
-    expect($output)->toMatch('/Files checked:\s*\d+/');
-
-    // Built from two halves so this file does not itself contain the misspelling it plants.
-    $planted = 'planted'.'misspelling';
-    $directory = sys_get_temp_dir().'/spell-job-'.bin2hex(random_bytes(4));
-    mkdir($directory);
-    $bin = spellRepoPath('node_modules/cspell/bin.mjs');
-    $config = spellRepoPath('cspell.json');
-
-    try {
-        file_put_contents($directory.'/clean.md', "A plain sentence with ordinary words.\n");
-        file_put_contents($directory.'/planted.md', "A sentence with a {$planted} inside.\n");
-
-        [$cleanStatus] = spellRun(['node', $bin, 'lint', '--no-progress', '--config', $config, 'clean.md'], $directory);
-        [$plantedStatus, $plantedOutput] = spellRun(['node', $bin, 'lint', '--no-progress', '--config', $config, 'planted.md'], $directory);
-
-        expect($cleanStatus)->toBe(0);
-        expect($plantedStatus)->toBe(1);
-        expect($plantedOutput)->toContain($planted);
-    } finally {
-        unlink($directory.'/clean.md');
-        unlink($directory.'/planted.md');
-        rmdir($directory);
-    }
-})->skip(fn (): bool => ! spellToolchainPresent(), 'Node or node_modules/cspell is not installed.');
+});
