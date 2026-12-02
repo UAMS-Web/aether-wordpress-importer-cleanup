@@ -25,7 +25,7 @@ permissions:
 
 jobs:
   checks:
-    uses: UAMS-Web/uams-ci-workflows/.github/workflows/ci.yml@v0.18.0
+    uses: UAMS-Web/uams-ci-workflows/.github/workflows/ci.yml@v0.20.0
     with:
       # Since v0.17.0 every job runs on ubuntu-latest only unless the caller says otherwise. This
       # library supports macOS and Windows as well as Linux, and a failure can show on one runner
