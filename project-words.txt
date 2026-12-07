@@ -34,9 +34,14 @@ cntrl
 cutline
 cweagans
 dedup
+esac
 frontmatter
 givenname
+gsub
 imagedata
+inrun
+inscore
+intests
 killable
 Larastan
 laravel
@@ -47,8 +52,10 @@ middlename
 multisite
 noerror
 Packagist
+PATHEXT
 PCOV
 pcre
+perfile
 personname
 pestphp
 phpcs
