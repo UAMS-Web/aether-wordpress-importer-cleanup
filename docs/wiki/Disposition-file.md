@@ -1,7 +1,5 @@
 # Disposition file
 
-Written against `main` after v2.1.0.
-
 A disposition file tells `wxr-cleanup --disposition` which duplicate posts to drop and which to keep, and `wxr-redirect-pairs` reads the same file to write the redirects the drops need. There is one file per site, `dispositions/<site>.json`. [`UAMS-Web/aether-wordpress-importer#89`](https://github.com/UAMS-Web/aether-wordpress-importer/issues/89) reads the same file for posts captured through the migration API.
 
 ## Example

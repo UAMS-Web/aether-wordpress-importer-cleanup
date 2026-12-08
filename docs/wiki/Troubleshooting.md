@@ -1,7 +1,5 @@
 # Troubleshooting
 
-Written against `main` after v2.1.0.
-
 - [Warning: N post(s) had a body that cleaned to nothing](#warning-n-posts-had-a-body-that-cleaned-to-nothing)
 - [Post N has slug "..." in this export, but the disposition records "..."](#post-n-has-slug--in-this-export-but-the-disposition-records-)
 - [Cleanup rules did not settle after 5 passes](#cleanup-rules-did-not-settle-after-5-passes)
