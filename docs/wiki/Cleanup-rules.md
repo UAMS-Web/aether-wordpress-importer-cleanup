@@ -1,7 +1,5 @@
 # Cleanup rules
 
-Written against `main` after v2.1.0.
-
 This page lists every rule the cleanup runs, in the order `Transform::defaultRules()` applies them. The order is defined once, and the CLI, the full-pipeline test and any library consumer all use it. `DefaultRulesTest` pins that order and fails if a rule class in `src/Rules/` is left out of it.
 
 ## What the rules act on

@@ -1,7 +1,5 @@
 # Cleaning an export
 
-Written against `main` after v2.1.0.
-
 At the end of this walkthrough you have a cleaned WXR file, and the environment line that has to go with it when it is published. The raw exports and the cleaned files both live in [`UAMS-Web/wordpress-importer-exports`](https://github.com/UAMS-Web/wordpress-importer-exports); the Statamic importer reads the cleaned ones.
 
 **Note:** the live WordPress sites are never touched. Cleaning is an offline transform from one file to another.

@@ -1,7 +1,5 @@
 # Project
 
-Written against `main` after v2.1.0.
-
 The tool is developed in [`UAMS-Web/aether-wordpress-importer-cleanup`](https://github.com/UAMS-Web/aether-wordpress-importer-cleanup). It was started on [`UAMS-Web/uams-statamic-archive#475`](https://github.com/UAMS-Web/uams-statamic-archive/issues/475) for the UAMS move from WordPress to Statamic, and is published for reference and for that migration only.
 
 ## Development

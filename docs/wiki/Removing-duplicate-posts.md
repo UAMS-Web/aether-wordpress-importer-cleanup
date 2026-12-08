@@ -1,7 +1,5 @@
 # Removing duplicate posts
 
-Written against `main` after v2.1.0.
-
 Some sites carry the same story more than once, under a hyphenated slug and a concatenated or `-N` slug. A **disposition** names, for each such set, the one post to keep and the posts to drop. This guide applies one, rebuilds the news.uams.edu sets from an export, and writes the redirects the dropped URLs need.
 
 ## Apply a disposition
