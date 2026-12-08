@@ -43,11 +43,21 @@ test('maps constant mutations to their class while retaining executable mutation
             [DecrementInteger::class],
         );
 
-        // Leave attributes and methods unchanged; map each initializer to its class.
+        // Keep every mutant's own lines; select tests for each initializer over its class.
         expect(array_map(
-            static fn (Mutation $mutation): array => [$mutation->startLine, $mutation->endLine],
+            static fn (Mutation $mutation): array => [
+                $mutation->startLine,
+                $mutation->endLine,
+                $mutation->coverageStartLine,
+                $mutation->coverageEndLine,
+            ],
             $mutations,
-        ))->toEqualCanonicalizing([[5, 5], [2, 8], [7, 7], [9, 12]]);
+        ))->toEqualCanonicalizing([
+            [5, 5, null, null],
+            [6, 6, 2, 8],
+            [7, 7, null, null],
+            [11, 11, 9, 12],
+        ]);
         expect(implode("\n", array_map(
             static fn (Mutation $mutation): string => $mutation->modifiedSource(),
             $mutations,
