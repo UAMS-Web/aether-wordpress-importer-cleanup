@@ -3,7 +3,8 @@
     "private": true,
     "description": "Node tooling for development only: it runs the shared spell check and ships nothing.",
     "scripts": {
-        "spell": "node scripts/spell.mjs"
+        "spell": "node scripts/spell.mjs",
+        "test:spell": "node --test scripts/spell.test.mjs"
     },
     "devDependencies": {
         "cspell": "^10.6.0"

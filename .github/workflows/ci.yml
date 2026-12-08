@@ -66,6 +66,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run spell
+      - run: npm run test:spell
 
   ci:
     name: CI
