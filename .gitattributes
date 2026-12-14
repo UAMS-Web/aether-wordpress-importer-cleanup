@@ -11,3 +11,7 @@ docs/DECISIONS.md merge=union
 /package.json export-ignore
 /package-lock.json export-ignore
 /scripts export-ignore
+
+# The seeded spell-check files stay out of the package archive.
+/cspell.json export-ignore
+/project-words.txt export-ignore
