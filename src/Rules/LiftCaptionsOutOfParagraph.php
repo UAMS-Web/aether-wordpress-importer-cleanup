@@ -155,13 +155,6 @@ final class LiftCaptionsOutOfParagraph implements Rule
                         $openerAt = strpos($text, '[caption', $pos);
                         if ($openerAt === false) {
                             $segment = substr($text, $pos);
-                            // The current type is always 'prose' while outside a caption (a closer resets it), so the flush never runs.
-                            // @pest-mutate-ignore: RemoveFunctionCall
-                            if ($currentType !== 'prose') {
-                                $flush();
-                                $currentType = 'prose';
-                            }
-
                             $currentNodes[] = $document->createTextNode($segment);
 
                             break;
@@ -171,13 +164,6 @@ final class LiftCaptionsOutOfParagraph implements Rule
                         // @pest-mutate-ignore: GreaterToGreaterOrEqual
                         if ($openerAt > $pos) {
                             $segment = substr($text, $pos, $openerAt - $pos);
-                            // The current type is always 'prose' while outside a caption (a closer resets it), so the flush never runs.
-                            // @pest-mutate-ignore: RemoveFunctionCall
-                            if ($currentType !== 'prose') {
-                                $flush();
-                                $currentType = 'prose';
-                            }
-
                             $currentNodes[] = $document->createTextNode($segment);
                         }
 
