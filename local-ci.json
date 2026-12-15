@@ -90,6 +90,17 @@
       ]
     },
     {
+      "name": "decision-log",
+      "run": "node .claude/skills/decision-log/scripts/check-decision-log-order.mjs",
+      "paths": [
+        "docs/DECISIONS.md",
+        ".claude/skills/decision-log/scripts/**"
+      ],
+      "requires": [
+        ".claude/skills/decision-log/scripts/check-decision-log-order.mjs"
+      ]
+    },
+    {
       "name": "spell",
       "run": "npm run spell",
       "paths": [
