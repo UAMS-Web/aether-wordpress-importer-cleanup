@@ -31,6 +31,16 @@ jobs:
     steps:
       # Pinned to the commit of v7.0.1.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The page check reads the version tags
+          fetch-depth: 0
+
+      # A footer naming an old release, or leftover template text, fails the run before anything is
+      # published. The tag name goes through `env`, never into the script text.
+      - name: Check the pages are current
+        env:
+          RELEASE: ${{ github.event.release.tag_name }}
+        run: node .claude/skills/github-wiki/scripts/check-wiki-current.mjs --require-release --release "$RELEASE"
 
       # Pinned to the commit of v5.0.6. Take input names from that commit's action.yml, not
       # from the README on the action's default branch, which describes unreleased changes.

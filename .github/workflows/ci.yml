@@ -11,7 +11,7 @@ on:
   # tooling change). Monday 07:17 UTC (01:17 Central), off the hour so scheduled runs across the
   # organization do not all start together. GitHub runs a schedule from the default branch's copy
   # of this file. On a `schedule` or `workflow_dispatch` run the chain's `mutate` job mutates
-  # everything `composer mutate` covers.
+  # every tracked PHP file under `mutate-paths`.
   schedule:
     - cron: '17 7 * * 1'
 
@@ -27,22 +27,27 @@ jobs:
   checks:
     uses: UAMS-Web/uams-ci-workflows/.github/workflows/ci.yml@v0.29.1
     with:
-      # Since v0.17.0 every job runs on ubuntu-latest only unless the caller says otherwise. This
+      # Since v0.17.0 every job runs on ubuntu-latest only unless the caller names it here. This
       # library supports macOS and Windows as well as Linux, and a failure can show on one runner
       # only (the pass-cap CLI test failed on the Windows leg alone, on an 8.3 temporary path), so
-      # each job keeps the runners its own classification names: `pest` and `mutate-ignore` on all
-      # three, the rest on Linux.
-      linux-only: false
-      # On a pull request the mutate job mutates the changed PHP files under this path. On a push it
-      # ignores this input and runs `composer mutate`, whose `--path=src` covers the same tree.
+      # `pest` runs on all three. `mutate-ignore` adds Windows alone: its script has a branch for
+      # `PHP_EOL`, which is the same on macOS as on Linux.
+      all-platform-jobs: 'pest'
+      windows-jobs: 'mutate-ignore'
+      # On a pull request or a push the mutate job mutates the changed PHP files under this path.
       mutate-paths: src
       # PARITY: the `changed-tests` entry in local-ci.json runs the same script, so a change to
       # this input or to the paths below goes with a change to that entry. The report runs a pull
       # request's changed test files against the base branch's source and never gates a merge. Every
-      # test directory here runs without a host application, so the default `tests` is named
-      # explicitly rather than left to the shared workflow's default.
+      # test directory here runs without a host application, so `tests` is named in place of the
+      # shared workflow's default, `tests/Unit`.
       changed-tests: true
       changed-tests-paths: tests
+      # The `guard` job fails on a tracked secret or personal-data file.
+      # PARITY: its built-in list holds every `guard.deny` pattern in local-ci.json except the one
+      # passed here, so a change to that list goes with a change to this input.
+      guard: true
+      guard-patterns: 'sentinel-key\.php$'
 
   mutate-ignore-breadth:
     name: Mutation annotations (breadth)
@@ -67,6 +72,9 @@ jobs:
       - run: npm ci
       - run: npm run spell
       - run: npm run test:spell
+      # `docs/DECISIONS.md` merges with `merge=union`, which can leave entries out of order or
+      # welded together.
+      - run: node .claude/skills/decision-log/scripts/check-decision-log-order.mjs
 
   ci:
     name: CI
