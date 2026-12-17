@@ -1,7 +1,7 @@
 name: CI
 
 # Keep the required CI check local while the release-pinned workflow owns the
-# shared jobs. The repository-specific annotation breadth check stays beside it.
+# shared jobs, the annotation breadth check among them.
 on:
   pull_request:
   push:
@@ -49,16 +49,6 @@ jobs:
       guard: true
       guard-patterns: 'sentinel-key\.php$'
 
-  mutate-ignore-breadth:
-    name: Mutation annotations (breadth)
-    needs: [checks]
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v7
-      - uses: ./.github/actions/setup
-      - run: php .claude/skills/pest-testing/scripts/check-mutate-ignore-breadth.php
-
   spell:
     name: Spell check
     runs-on: ubuntu-latest
@@ -78,7 +68,7 @@ jobs:
 
   ci:
     name: CI
-    needs: [checks, mutate-ignore-breadth, spell]
+    needs: [checks, spell]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
