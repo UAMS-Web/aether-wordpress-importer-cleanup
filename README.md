@@ -30,7 +30,7 @@ From a clone of this repo:
 composer install
 ```
 
-Composer does not symlink this package's own `bin/wxr-cleanup` into `vendor/bin` when you're working in the repo itself — invoke the script with PHP (see Usage). If another project installs this package via Composer, `vendor/bin/wxr-cleanup` is available there.
+Composer does not symlink this package's own `bin/wxr-cleanup` into `vendor/bin` when you're working in the repo itself, so invoke the script with PHP (see Usage). If another project installs this package via Composer, `vendor/bin/wxr-cleanup` is available there.
 
 ## Usage
 
